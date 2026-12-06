@@ -1,0 +1,10 @@
+# 成片体积过大，不纳入源码仓库（GitHub 单文件 100MB 上限）
+*.mp4
+*.aac
+*.wav
+
+# 渲染中间产物
+out/
+
+.DS_Store
+Thumbs.db

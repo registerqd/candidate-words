@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8">
+<body style="background:#111"><script>
+(async () => {
+  const log = m => fetch('/__log?m=' + encodeURIComponent(m));
+  const load = src => new Promise((r,j) => { const i=new Image(); i.onload=()=>r(i); i.onerror=j; i.src=src; });
+  try {
+    const A = await load('/out/shots/14.jpg');   // 候选窗异常句
+    const c = document.createElement('canvas'); c.width=1920; c.height=1080;
+    const x = c.getContext('2d');
+    x.drawImage(A, 0, 0, 1920, 1080);
+    // 冷调压暗
+    x.fillStyle='rgba(4,10,26,.42)'; x.fillRect(0,0,1920,1080);
+    // 底部暗带
+    const g=x.createLinearGradient(0,620,0,1080);
+    g.addColorStop(0,'rgba(2,6,18,0)'); g.addColorStop(1,'rgba(2,6,18,.92)');
+    x.fillStyle=g; x.fillRect(0,620,1920,460);
+    const F='"Microsoft YaHei UI","Microsoft YaHei",sans-serif';
+    x.textBaseline='alphabetic';
+    const stroke=(txt,px,y,size,col)=>{
+      x.font=`900 ${size}px ${F}`;
+      x.shadowColor='rgba(0,0,0,.9)'; x.shadowBlur=size*.35;
+      x.fillStyle='rgba(0,0,0,.5)'; x.fillText(txt,px+4,y+4);
+      x.shadowBlur=size*.1; x.fillStyle=col; x.fillText(txt,px,y);
+      x.shadowBlur=0;
+    };
+    stroke('候选词里，写着你正在做的事', 82, 792, 74, '#f4f2ec');
+    x.font=`400 32px ${F}`; x.fillStyle='rgba(205,218,240,.9)';
+    x.fillText('2008 年的输入法  ·  深夜 23:47  ·  无人物', 86, 862);
+    x.font=`600 30px ${F}`; x.fillStyle='#ff6a6a';
+    x.fillText('全代码生成 / 零素材 / 开源', 86, 920);
+    // 右上角小标签
+    x.font=`600 26px ${F}`; x.fillStyle='rgba(230,238,255,.75)'; x.textAlign='right';
+    x.fillText('CANDIDATE WORDS', 1838, 92); x.textAlign='left';
+    const b = await new Promise(r=>c.toBlob(r,'image/jpeg',.94));
+    const res = await fetch('/__save?path=' + encodeURIComponent('out/cover-final.jpg'), {method:'POST', body:b});
+    await log('COVER DONE ' + (await res.text()));
+  } catch(e) { await log('COVER ERR ' + e.message); }
+})();
+</script>
